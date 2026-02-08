@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["dotnet-sdk_8"]
+
+[phases.build]
+cmds = ["dotnet restore", "dotnet build -c Release"]
+
+[phases.install]
+cmds = ["dotnet publish -c Release -o /app"]
+
+[start]
+cmd = "dotnet /app/TaskManagementAPI.dll"

@@ -1,0 +1,667 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TaskManagementAPI</name>
+    </assembly>
+    <members>
+        <member name="T:TaskManagementAPI.Controllers.AuthController">
+            <summary>
+            认证控制器 - 处理用户注册、登录等认证相关功能
+            ApiController特性：启用Web API的特定行为（自动模型验证等）
+            Route特性：定义控制器的路由模板，[controller]会自动替换为Auth
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.AuthController.Test">
+            <summary>
+            测试接口 - 验证API是否正常工作
+            HttpGet特性：指定这个方法响应HTTP GET请求
+            ("test")：路由后缀，完整路径是/api/Auth/test
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.AuthController.Register(TaskManagementAPI.Controllers.RegisterRequest)">
+            <summary>
+            用户注册接口 - 创建新用户账号
+            HttpPost特性：指定这个方法响应HTTP POST请求
+            ("register")：路由后缀，完整路径是/api/Auth/register
+            </summary>
+            <param name="request">从请求体自动反序列化的注册数据</param>
+            <returns>注册结果（成功或错误信息）</returns>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.AuthController.Login(TaskManagementAPI.Controllers.LoginRequest)">
+            <summary>
+            用户登录接口 - 验证用户身份并返回登录结果
+            </summary>
+            <param name="request">登录请求数据</param>
+            <returns>登录结果（成功或失败）</returns>
+        </member>
+        <member name="T:TaskManagementAPI.Controllers.RegisterRequest">
+            <summary>
+            注册请求模型 - 专门用于接收注册请求的数据
+            这不是数据库实体，只是数据传输对象（DTO）
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Controllers.RegisterRequest.Username">
+            <summary>
+            用户名 - 用户登录时使用的名称
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Controllers.RegisterRequest.Email">
+            <summary>
+            邮箱地址 - 用于找回密码等
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Controllers.RegisterRequest.Password">
+            <summary>
+            密码 - 用户输入的明文密码（会在服务器端加密）
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Controllers.LoginRequest">
+            <summary>
+            登录请求模型 - 用于接收用户登录数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Controllers.LoginRequest.Username">
+            <summary>
+            用户名 - 用户输入的用户名
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Controllers.LoginRequest.Password">
+            <summary>
+            密码 - 用户输入的明文密码
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Controllers.ProfileController">
+            <summary>
+            用户个人资料控制器 - 需要登录才能访问
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.ProfileController.GetMyProfile">
+            <summary>
+            获取当前登录用户的个人信息
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.ProfileController.GetMyTasks">
+            <summary>
+            获取当前用户的所有任务
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.TasksController.GetMyTasks">
+            <summary>
+            获取当前用户的所有任务
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.TasksController.GetTaskById(System.Int32)">
+            <summary>
+            根据ID获取单个任务
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.TasksController.CreateTask(TaskManagementAPI.Controllers.CreateTaskRequest)">
+            <summary>
+            创建新任务
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.TasksController.UpdateTask(System.Int32,TaskManagementAPI.Controllers.UpdateTaskRequest)">
+            <summary>
+            更新任务
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.TasksController.ToggleTaskCompletion(System.Int32)">
+            <summary>
+            切换任务完成状态
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Controllers.TasksController.DeleteTask(System.Int32)">
+            <summary>
+            删除任务
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Data.ApplicationDbContext">
+            <summary>
+            数据库上下文类 - 程序与数据库之间的"桥梁"
+            继承自DbContext，表示这是一个数据库上下文
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Data.ApplicationDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{TaskManagementAPI.Data.ApplicationDbContext})">
+            <summary>
+            构造函数 - 创建ApplicationDbContext对象时自动调用的方法
+            </summary>
+            <param name="options">数据库配置选项，比如连接字符串</param>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:TaskManagementAPI.Data.ApplicationDbContext.Users" -->
+        <!-- Badly formed XML comment ignored for member "P:TaskManagementAPI.Data.ApplicationDbContext.TaskItems" -->
+        <member name="M:TaskManagementAPI.Data.ApplicationDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            配置数据模型 - 这个方法在创建数据库表结构时自动调用
+            用于设置表之间的关系、约束、索引等
+            </summary>
+            <param name="modelBuilder">模型构建器，用来配置数据库表的结构</param>
+        </member>
+        <member name="T:TaskManagementAPI.Helpers.JwtHelper">
+            <summary>
+            JWT帮助类 - 生成和验证JWT令牌
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Helpers.JwtHelper.GenerateToken(System.Int32,System.String,System.String)">
+            <summary>
+            生成JWT令牌
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="username">用户名</param>
+            <param name="secretKey">密钥（从配置读取）</param>
+            <returns>JWT令牌字符串</returns>
+        </member>
+        <member name="M:TaskManagementAPI.Helpers.JwtHelper.GetUserIdFromContext(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            从HTTP上下文中获取当前用户ID
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Helpers.PasswordHelper">
+            <summary>
+            密码帮助类 - 专门处理用户密码的加密和验证
+            注意：这个类中的所有方法都是静态的，不需要创建对象就能使用
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Helpers.PasswordHelper.CreatePasswordHash(System.String,System.Byte[]@,System.Byte[]@)">
+            <summary>
+            创建密码哈希和盐 - 将用户明文密码转换为加密的哈希值
+            </summary>
+            <param name="password">用户输入的原始密码（明文）</param>
+            <param name="passwordHash">输出参数：加密后的密码哈希值</param>
+            <param name="passwordSalt">输出参数：用于加密的随机盐值</param>
+        </member>
+        <member name="M:TaskManagementAPI.Helpers.PasswordHelper.VerifyPasswordHash(System.String,System.Byte[],System.Byte[])">
+            <summary>
+            验证密码是否正确 - 检查用户输入的密码是否与存储的哈希值匹配
+            </summary>
+            <param name="password">用户输入的密码（登录时输入）</param>
+            <param name="storedHash">数据库中存储的密码哈希值</param>
+            <param name="storedSalt">数据库中存储的盐值</param>
+            <returns>布尔值：true=密码正确，false=密码错误</returns>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.ApiResponse`1">
+            <summary>
+            统一的API响应模型 - 所有API响应都使用这个格式
+            </summary>
+            <typeparam name="T">响应数据的类型</typeparam>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.ApiResponse`1.Success">
+            <summary>
+            请求是否成功
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.ApiResponse`1.Code">
+            <summary>
+            HTTP状态码
+            </summary>
+            <example>200</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.ApiResponse`1.Message">
+            <summary>
+            给用户看的消息
+            </summary>
+            <example>操作成功</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.ApiResponse`1.Data">
+            <summary>
+            返回的数据（成功时有值）
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.ApiResponse`1.Timestamp">
+            <summary>
+            服务器处理请求的时间戳
+            </summary>
+            <example>2024-03-15T08:00:00Z</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.ApiResponse`1.Path">
+            <summary>
+            请求路径（可选，用于调试）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.#ctor">
+            <summary>
+            默认构造函数
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.#ctor(System.Boolean,System.Int32,System.String,`0,System.String)">
+            <summary>
+            带参数的构造函数
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.Succeed(`0,System.String,System.String)">
+            <summary>
+            创建成功响应（200 OK）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.Created(`0,System.String,System.String)">
+            <summary>
+            创建创建成功响应（201 Created）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.NoContent(System.String,System.String)">
+            <summary>
+            创建无内容响应（204 No Content）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.BadRequest(System.String,System.String)">
+            <summary>
+            创建错误响应（400 Bad Request）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.Unauthorized(System.String,System.String)">
+            <summary>
+            创建未授权响应（401 Unauthorized）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.Forbidden(System.String,System.String)">
+            <summary>
+            创建禁止访问响应（403 Forbidden）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.NotFound(System.String,System.String)">
+            <summary>
+            创建未找到响应（404 Not Found）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.ServerError(System.String,System.String)">
+            <summary>
+            创建服务器错误响应（500 Internal Server Error）
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Models.Responses.ApiResponse`1.ValidationError(System.String,System.String)">
+            <summary>
+            创建验证错误响应（422 Unprocessable Entity）
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.Auth.LoginResponse">
+            <summary>
+            用户登录成功响应数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.UserId">
+            <summary>
+            用户ID
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.Username">
+            <summary>
+            用户名
+            </summary>
+            <example>zhangsan</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.Email">
+            <summary>
+            邮箱地址
+            </summary>
+            <example>zhangsan@example.com</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.Token">
+            <summary>
+            JWT访问令牌（用于后续API调用）
+            </summary>
+            <example>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.TokenType">
+            <summary>
+            令牌类型（固定为Bearer）
+            </summary>
+            <example>Bearer</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.ExpiresIn">
+            <summary>
+            令牌过期时间（秒）
+            </summary>
+            <example>604800</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.LoginResponse.CreatedAt">
+            <summary>
+            用户注册时间
+            </summary>
+            <example>2024-03-15T08:00:00Z</example>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.Auth.RegisterResponse">
+            <summary>
+            用户注册成功响应数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.RegisterResponse.UserId">
+            <summary>
+            用户ID（数据库自动生成）
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.RegisterResponse.Username">
+            <summary>
+            用户名
+            </summary>
+            <example>zhangsan</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.RegisterResponse.Email">
+            <summary>
+            邮箱地址
+            </summary>
+            <example>zhangsan@example.com</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.RegisterResponse.CreatedAt">
+            <summary>
+            注册时间（UTC时间）
+            </summary>
+            <example>2024-03-15T08:00:00Z</example>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse">
+            <summary>
+            用户个人资料响应数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.Id">
+            <summary>
+            用户ID
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.Username">
+            <summary>
+            用户名
+            </summary>
+            <example>zhangsan</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.Email">
+            <summary>
+            邮箱地址
+            </summary>
+            <example>zhangsan@example.com</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.CreatedAt">
+            <summary>
+            注册时间
+            </summary>
+            <example>2024-03-15T08:00:00Z</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.TaskCount">
+            <summary>
+            用户创建的任务总数
+            </summary>
+            <example>5</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.CompletedTaskCount">
+            <summary>
+            已完成的任务数
+            </summary>
+            <example>2</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Auth.UserProfileResponse.PendingTaskCount">
+            <summary>
+            未完成的任务数
+            </summary>
+            <example>3</example>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.Tasks.TaskCreateResponse">
+            <summary>
+            创建任务响应数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskCreateResponse.TaskId">
+            <summary>
+            新创建的任务ID
+            </summary>
+            <example>5</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskCreateResponse.Title">
+            <summary>
+            任务标题
+            </summary>
+            <example>学习.NET Core</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskCreateResponse.UserId">
+            <summary>
+            所属用户ID
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskCreateResponse.CreatedAt">
+            <summary>
+            创建时间
+            </summary>
+            <example>2024-03-15T08:00:00Z</example>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.Tasks.TaskListResponse">
+            <summary>
+            任务列表响应数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskListResponse.Total">
+            <summary>
+            总任务数
+            </summary>
+            <example>10</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskListResponse.Completed">
+            <summary>
+            已完成任务数
+            </summary>
+            <example>4</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskListResponse.Pending">
+            <summary>
+            未完成任务数
+            </summary>
+            <example>6</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskListResponse.Overdue">
+            <summary>
+            已过期任务数
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskListResponse.Tasks">
+            <summary>
+            任务列表
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Models.Responses.Tasks.TaskResponse">
+            <summary>
+            单个任务响应数据
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.Id">
+            <summary>
+            任务ID
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.Title">
+            <summary>
+            任务标题
+            </summary>
+            <example>完成项目报告</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.Description">
+            <summary>
+            任务详细描述
+            </summary>
+            <example>需要包含市场分析和竞品对比</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.IsCompleted">
+            <summary>
+            是否已完成
+            </summary>
+            <example>false</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.CreatedAt">
+            <summary>
+            创建时间（UTC）
+            </summary>
+            <example>2024-03-15T08:00:00Z</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.DueDate">
+            <summary>
+            截止时间（UTC，可选）
+            </summary>
+            <example>2024-03-20T18:00:00Z</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.UserId">
+            <summary>
+            所属用户ID
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.Status">
+            <summary>
+            任务状态（中文显示）
+            </summary>
+            <example>进行中</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.IsOverdue">
+            <summary>
+            是否已过期（截止时间已过且未完成）
+            </summary>
+            <example>false</example>
+        </member>
+        <member name="P:TaskManagementAPI.Models.Responses.Tasks.TaskResponse.DaysRemaining">
+            <summary>
+            剩余天数（截止时间前）
+            </summary>
+            <example>5</example>
+        </member>
+        <member name="T:TaskManagementAPI.Models.TaskItem">
+            <summary>
+            任务表 - 存用户创建的任务
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.Id">
+            <summary>
+            任务ID - 数据库自动生成的主键，每个任务唯一
+            就像任务编号：001、002、003...
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.Title">
+            <summary>
+            任务标题 - 任务的名字/标题
+            例如："完成项目报告"、"买菜"
+            必填项，不能为空
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.Description">
+            <summary>
+            任务描述 - 任务的详细说明（可选）
+            string? 表示这个字段可以为空（null）
+            例如："需要包含市场分析、竞品对比..."
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.IsCompleted">
+            <summary>
+            是否完成 - 任务是否已经完成
+            true：已完成
+            false：未完成（默认值）
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.CreatedAt">
+            <summary>
+            创建时间 - 任务创建的时间
+            使用UTC世界标准时间
+            自动设置为当前时间
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.DueDate">
+            <summary>
+            截止时间 - 任务需要完成的时间（可选）
+            DateTime? 表示这个字段可以为空
+            例如：2024-04-01 18:00:00
+            为空表示没有截止时间
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.UserId">
+            <summary>
+            用户ID - 这个任务属于哪个用户
+            这是"外键"，对应User表的Id
+            例如：值为1表示这个任务是ID为1的用户创建的
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.TaskItem.User">
+            <summary>
+            所属用户 - 这个任务的创建者
+            这是"导航属性"，用于关联查询
+            例如：task.User 就能拿到创建这个任务的用户信息
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Models.User">
+            <summary>
+            用户表 - 存注册用户的信息
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.Id">
+            <summary>
+            用户ID - 数据库自动生成的主键，每个用户唯一
+            就像身份证号，用来区分不同用户
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.Username">
+            <summary>
+            用户名 - 用户登录时用的名字
+            例如："张三"、"admin"
+            初始化为空字符串，避免出现null（空指针）
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.Email">
+            <summary>
+            邮箱 - 用户的电子邮件地址
+            例如："zhangsan@example.com"
+            用于找回密码、发送通知等
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.PasswordHash">
+            <summary>
+            密码哈希值 - 用户密码加密后的"指纹"
+            长度64字节（512位），存的是密码经过计算后的乱码
+            重要：这里存的是密码的"指纹"，不是原始密码！
+            就算数据库泄露，黑客也看不到真实密码
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.PasswordSalt">
+            <summary>
+            密码盐 - 给密码"加料"的随机数
+            长度128字节，每个用户都不一样
+            作用：防止两个相同密码的用户得到相同的哈希值
+            就像做菜时每人加的盐不一样，菜的味道就不一样
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.CreatedAt">
+            <summary>
+            创建时间 - 用户注册账号的时间
+            使用UTC世界标准时间，不受时区影响
+            自动设置为当前时间
+            </summary>
+        </member>
+        <member name="P:TaskManagementAPI.Models.User.Tasks">
+            <summary>
+            用户的任务列表 - 这个用户创建的所有任务
+            这是"导航属性"，用于关联查询
+            例如：user.Tasks 就能拿到这个用户的所有任务
+            </summary>
+        </member>
+        <member name="T:TaskManagementAPI.Validators.TaskValidator">
+            <summary>
+            任务验证器 - 专门验证任务相关数据的正确性
+            静态类：不需要创建对象，直接通过类名调用方法
+            </summary>
+        </member>
+        <member name="M:TaskManagementAPI.Validators.TaskValidator.ValidateCreateTask(TaskManagementAPI.Controllers.CreateTaskRequest)">
+            <summary>
+            验证创建任务请求的数据是否合法
+            </summary>
+            <param name="request">创建任务的请求数据</param>
+            <returns>
+            ValidationResult.Success：验证通过
+            ValidationResult：验证失败，包含错误信息
+            </returns>
+        </member>
+        <member name="M:TaskManagementAPI.Validators.TaskValidator.ValidateUpdateTask(TaskManagementAPI.Controllers.UpdateTaskRequest)">
+            <summary>
+            验证更新任务请求的数据是否合法
+            </summary>
+            <param name="request">更新任务的请求数据</param>
+            <returns>验证结果</returns>
+        </member>
+    </members>
+</doc>

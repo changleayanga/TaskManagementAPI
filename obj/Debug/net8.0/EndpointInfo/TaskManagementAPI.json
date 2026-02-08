@@ -1,0 +1,1640 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "任务管理系统 API",
+    "description": "基于ASP.NET Core 8开发的任务管理系统，包含用户认证和任务管理功能。",
+    "contact": {
+      "name": "开发者",
+      "email": "your-email@example.com"
+    },
+    "license": {
+      "name": "MIT License"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/api/Auth/test": {
+      "get": {
+        "tags": [
+          null
+        ],
+        "summary": "测试接口 - 验证API是否正常工作\r\nHttpGet特性：指定这个方法响应HTTP GET请求\r\n(\"test\")：路由后缀，完整路径是/api/Auth/test",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Auth/register": {
+      "post": {
+        "tags": [
+          null
+        ],
+        "summary": "用户注册接口 - 创建新用户账号\r\nHttpPost特性：指定这个方法响应HTTP POST请求\r\n(\"register\")：路由后缀，完整路径是/api/Auth/register",
+        "requestBody": {
+          "description": "从请求体自动反序列化的注册数据",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[RegisterResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[RegisterResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[RegisterResponse]"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Auth/login": {
+      "post": {
+        "tags": [
+          null
+        ],
+        "summary": "用户登录接口 - 验证用户身份并返回登录结果",
+        "requestBody": {
+          "description": "登录请求数据",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[LoginResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[LoginResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[LoginResponse]"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Profile/me": {
+      "get": {
+        "tags": [
+          null
+        ],
+        "summary": "获取当前登录用户的个人信息",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[UserProfileResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[UserProfileResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[UserProfileResponse]"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Profile/my-tasks": {
+      "get": {
+        "tags": [
+          null
+        ],
+        "summary": "获取当前用户的所有任务",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskListResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskListResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskListResponse]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Tasks": {
+      "get": {
+        "tags": [
+          null
+        ],
+        "summary": "获取当前用户的所有任务",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskListResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskListResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskListResponse]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          null
+        ],
+        "summary": "创建新任务",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTaskRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTaskRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTaskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskCreateResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskCreateResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskCreateResponse]"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Tasks/{id}": {
+      "get": {
+        "tags": [
+          null
+        ],
+        "summary": "根据ID获取单个任务",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          null
+        ],
+        "summary": "更新任务",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTaskRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTaskRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTaskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          null
+        ],
+        "summary": "删除任务",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Tasks/{id}/toggle": {
+      "patch": {
+        "tags": [
+          null
+        ],
+        "summary": "切换任务完成状态",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[TaskResponse]"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse[Object]"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiResponse[LoginResponse]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/LoginResponse"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "ApiResponse[Object]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "description": "返回的数据（成功时有值）",
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "ApiResponse[RegisterResponse]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/RegisterResponse"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "ApiResponse[TaskCreateResponse]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskCreateResponse"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "ApiResponse[TaskListResponse]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskListResponse"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "ApiResponse[TaskResponse]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskResponse"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "ApiResponse[UserProfileResponse]": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功",
+            "example": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "HTTP状态码",
+            "format": "int32",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "description": "给用户看的消息",
+            "nullable": true,
+            "example": "操作成功"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserProfileResponse"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "服务器处理请求的时间戳",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "path": {
+            "type": "string",
+            "description": "请求路径（可选，用于调试）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "统一的API响应模型 - 所有API响应都使用这个格式"
+      },
+      "CreateTaskRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "用户名 - 用户输入的用户名",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "description": "密码 - 用户输入的明文密码",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "登录请求模型 - 用于接收用户登录数据"
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "description": "用户ID",
+            "format": "int32",
+            "example": 1
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名",
+            "nullable": true,
+            "example": "zhangsan"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱地址",
+            "nullable": true,
+            "example": "zhangsan@example.com"
+          },
+          "token": {
+            "type": "string",
+            "description": "JWT访问令牌（用于后续API调用）",
+            "nullable": true,
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "tokenType": {
+            "type": "string",
+            "description": "令牌类型（固定为Bearer）",
+            "nullable": true,
+            "example": "Bearer"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "description": "令牌过期时间（秒）",
+            "format": "int32",
+            "example": 604800
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "用户注册时间",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          }
+        },
+        "additionalProperties": false,
+        "description": "用户登录成功响应数据"
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "用户名 - 用户登录时使用的名称",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱地址 - 用于找回密码等",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "description": "密码 - 用户输入的明文密码（会在服务器端加密）",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "注册请求模型 - 专门用于接收注册请求的数据\r\n这不是数据库实体，只是数据传输对象（DTO）"
+      },
+      "RegisterResponse": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "description": "用户ID（数据库自动生成）",
+            "format": "int32",
+            "example": 1
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名",
+            "nullable": true,
+            "example": "zhangsan"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱地址",
+            "nullable": true,
+            "example": "zhangsan@example.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "注册时间（UTC时间）",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          }
+        },
+        "additionalProperties": false,
+        "description": "用户注册成功响应数据"
+      },
+      "TaskCreateResponse": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "description": "新创建的任务ID",
+            "format": "int32",
+            "example": 5
+          },
+          "title": {
+            "type": "string",
+            "description": "任务标题",
+            "nullable": true,
+            "example": "学习.NET Core"
+          },
+          "userId": {
+            "type": "integer",
+            "description": "所属用户ID",
+            "format": "int32",
+            "example": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "创建时间",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          }
+        },
+        "additionalProperties": false,
+        "description": "创建任务响应数据"
+      },
+      "TaskListResponse": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "总任务数",
+            "format": "int32",
+            "example": 10
+          },
+          "completed": {
+            "type": "integer",
+            "description": "已完成任务数",
+            "format": "int32",
+            "example": 4
+          },
+          "pending": {
+            "type": "integer",
+            "description": "未完成任务数",
+            "format": "int32",
+            "example": 6
+          },
+          "overdue": {
+            "type": "integer",
+            "description": "已过期任务数",
+            "format": "int32",
+            "example": 1
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskResponse"
+            },
+            "description": "任务列表",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "任务列表响应数据"
+      },
+      "TaskResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "任务ID",
+            "format": "int32",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "任务标题",
+            "nullable": true,
+            "example": "完成项目报告"
+          },
+          "description": {
+            "type": "string",
+            "description": "任务详细描述",
+            "nullable": true,
+            "example": "需要包含市场分析和竞品对比"
+          },
+          "isCompleted": {
+            "type": "boolean",
+            "description": "是否已完成",
+            "example": false
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "创建时间（UTC）",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "dueDate": {
+            "type": "string",
+            "description": "截止时间（UTC，可选）",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-03-20T18:00:00Z"
+          },
+          "userId": {
+            "type": "integer",
+            "description": "所属用户ID",
+            "format": "int32",
+            "example": 1
+          },
+          "status": {
+            "type": "string",
+            "description": "任务状态（中文显示）",
+            "nullable": true,
+            "readOnly": true,
+            "example": "进行中"
+          },
+          "isOverdue": {
+            "type": "boolean",
+            "description": "是否已过期（截止时间已过且未完成）",
+            "readOnly": true,
+            "example": false
+          },
+          "daysRemaining": {
+            "type": "integer",
+            "description": "剩余天数（截止时间前）",
+            "format": "int32",
+            "nullable": true,
+            "readOnly": true,
+            "example": 5
+          }
+        },
+        "additionalProperties": false,
+        "description": "单个任务响应数据"
+      },
+      "UpdateTaskRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isCompleted": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserProfileResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "用户ID",
+            "format": "int32",
+            "example": 1
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名",
+            "nullable": true,
+            "example": "zhangsan"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱地址",
+            "nullable": true,
+            "example": "zhangsan@example.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "注册时间",
+            "format": "date-time",
+            "example": "2024-03-15T08:00:00Z"
+          },
+          "taskCount": {
+            "type": "integer",
+            "description": "用户创建的任务总数",
+            "format": "int32",
+            "example": 5
+          },
+          "completedTaskCount": {
+            "type": "integer",
+            "description": "已完成的任务数",
+            "format": "int32",
+            "example": 2
+          },
+          "pendingTaskCount": {
+            "type": "integer",
+            "description": "未完成的任务数",
+            "format": "int32",
+            "example": 3
+          }
+        },
+        "additionalProperties": false,
+        "description": "用户个人资料响应数据"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "description": "请输入JWT Token，格式为：Bearer {你的Token}",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
+}
